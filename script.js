@@ -23,6 +23,33 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
+    const themeToggleButton = document.getElementById('theme-toggle-button');
+    const body = document.body;
+
+    // Funktion zum Anwenden des Themes und Aktualisieren des Buttons
+    function applyTheme(theme) {
+        if (theme === 'dark') {
+            body.classList.add('dark-theme');
+            themeToggleButton.textContent = 'Wechsle zum Light Mode';
+        } else {
+            body.classList.remove('dark-theme');
+            themeToggleButton.textContent = 'Wechsle zum Dark Mode';
+        }
+    }
+
+    // Beim Laden der Seite: Prüfen, ob ein Theme im localStorage gespeichert ist
+    const savedTheme = localStorage.getItem('theme') || 'light'; // Standard ist 'light'
+    applyTheme(savedTheme);
+
+    // Event Listener für den Klick auf den Button
+    themeToggleButton.addEventListener('click', () => {
+        // Prüfen, welches Theme gerade aktiv ist und zum anderen wechseln
+        let newTheme = body.classList.contains('dark-theme') ? 'light' : 'dark';
+        applyTheme(newTheme);
+
+        // Das neue Theme im localStorage für zukünftige Besuche speichern
+        localStorage.setItem('theme', newTheme);
+    });
 
     // --- Logik für die interaktive Skill-Liste ---
 
@@ -40,20 +67,22 @@ document.addEventListener('DOMContentLoaded', function() {
         backend: `
             <h4>Backend-Entwicklung</h4>
             <p>
-                Ich hab mehrere komplexe Springboot Projekte in einem zehnköpfigen Team in der Hochschule absolviert. 
-                Durch meine mehrjährige Erfahrung mit Java und C# .NET habe ich einen sicheren Umgang mit komplexen Softwaresystemen.
-                Mir ist wichtig, Clean Code zu schreiben. Damit es immer eine sichere und übersichtliche Codebase gibt. 
-                Darüber hinaus sind Test immer ein wichtiger teil eines Projektes. Deshalb sollte früh auf eine Testautomatisierung über z.B. SonarQube gesetzt werden.
-                Dies habe ich in all meinen bisherigen Projekten mit JUnit-Test praktisch umgesetzt. Integrationstest habe ich außerdem mit Mockito Web Test in einigen Java Projekten erstellt.
+                Ich hab mehrere komplexe <strong>Springboot Projekte</strong> in einem zehnköpfigen Team in der Hochschule absolviert. 
+                Durch meine mehrjährige Erfahrung mit <strong>Java und C# .NET</strong>  habe ich einen sicheren Umgang mit komplexen Softwaresystemen.
+                Mir ist wichtig, <strong>Clean Code</strong>  zu schreiben. Damit es immer eine sichere und übersichtliche Codebase gibt. 
                 Für die serverseitige Logik nutze ich <strong>Node.js mit dem Express.js Framework</strong>.
                 Damit kann ich robuste APIs (Schnittstellen) erstellen, die Daten verarbeiten und mit dem Frontend kommunizieren.
+            <br>
+                Darüber hinaus sind Test immer ein wichtiger teil eines Projektes. Deshalb sollte früh auf eine <strong>Testautomatisierung über z.B. SonarQube</strong>  gesetzt werden.
+                Dies habe ich in all meinen bisherigen Projekten mit JUnit-Test praktisch umgesetzt. Integrationstest habe ich außerdem mit <strong>Mockito Web Test</strong> in einigen Java Projekten erstellt.
             </p>
         `,
         database: `
             <h4>Datenbanken</h4>
             <p>
                 Ich habe Erfahrung im Umgang mit SQL-Datenbanken wie <strong>PostgreSQL</strong> sowie mit NoSQL-Datenbanken wie <strong>MongoDB</strong>. 
-                Ich kann Datenmodelle entwerfen und Abfragen zur Speicherung und zum Abruf von Daten schreiben.
+                Ich kann Datenmodelle entwerfen und Abfragen zur Speicherung und zum Abruf von Daten schreiben. 
+                Ich habe viele Migrationsskripts mit PL/SQL geschrieben, so konnte ich lernen wie man einen guten Überblick über Komplexe Systeme erhält. 
             </p>
         `,
         tools: `
@@ -67,9 +96,9 @@ document.addEventListener('DOMContentLoaded', function() {
         devOps: `
             <h4>CI/CD, Kubernetes/Docker und Prometheus</h4>
             <p>
-            Bereits in den ersten Softwareentwicklungskursen an der Hochschule wurde früh auf eine gute CI/CD mit automatischen Test und Deployment (Jenkins).
-            Während meiner Zeit als Werkstunden habe ich unter anderem viel mit Kubernetes gearbeitet. So habe ich auch für einige ausgewählte Services Prometheus eingerichtet.
-            Dies wurde durch meine guten Linux vorkenntnisse erleichtert.
+            Bereits in den ersten Softwareentwicklungskursen an der Hochschule wurde früh auf eine gute<strong> CI/CD</strong> mit automatischen Test und Deployment (Jenkins).
+            Während meiner Zeit als Werkstunden habe ich unter anderem viel mit <strong>Kubernetes</strong> gearbeitet. So habe ich auch für einige ausgewählte Services Prometheus eingerichtet.
+            In verschiedenen Firmen habe ich bereits von der <strong>Planung zur Entwicklung</strong> bis hin zur <strong>Veröffentlichung und Wartung</strong> von Anwendungen mitgearbeitet. 
             </p>
         `,
     };

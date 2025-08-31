@@ -85,7 +85,6 @@ h2 {
 }
 
 .faq-answer {
-    max-height: 0;
     overflow: hidden;
     padding: 0 15px;
     background-color: #fff;
@@ -130,6 +129,8 @@ h2 {
     background-color: #f9f9f9;
     border-left: 4px solid #007bff;
     border-radius: 4px;
+    overflow-y: auto;
+    max-height: 300px;
 }
 
 /* Kontakt & Footer */
@@ -158,4 +159,116 @@ footer {
     border-top: 1px solid #eee;
     font-size: 0.9em;
     color: #888;
+}
+/* ======================================= */
+/* NEU: Theme Switcher & Dark Mode Stile */
+/* ======================================= */
+
+/* --- Styling für den Theme-Button --- */
+.theme-switcher {
+    text-align: right;
+    margin-bottom: 20px;
+}
+
+#theme-toggle-button {
+    padding: 8px 16px;
+    border: 1px solid #ddd;
+    background-color: #f9f9f9;
+    color: #333;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+#theme-toggle-button:hover {
+    background-color: #f1f1f1;
+    border-color: #ccc;
+}
+
+
+/* --- Dark Theme Stile --- */
+
+body.dark-theme {
+    background-color: #121212;
+    color: #e0e0e0;
+}
+
+body.dark-theme .container {
+    background-color: #1e1e1e;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+body.dark-theme header {
+    border-bottom-color: #333;
+}
+
+body.dark-theme h1,
+body.dark-theme h2 {
+    color: #82aaff;
+}
+
+body.dark-theme header p {
+    color: #aaa;
+}
+
+body.dark-theme h2 {
+    border-bottom-color: #444;
+}
+
+body.dark-theme .faq-item {
+    border-color: #444;
+}
+
+body.dark-theme .faq-question {
+    background-color: #2a2a2a;
+    color: #e0e0e0;
+}
+
+body.dark-theme .faq-question:hover {
+    background-color: #333;
+}
+
+body.dark-theme .faq-answer {
+    background-color: #1e1e1e;
+}
+
+body.dark-theme .skill-list li {
+    border-color: #444;
+}
+
+body.dark-theme .skill-list li:hover {
+    background-color: #2c3e50;
+    border-color: #82aaff;
+}
+
+body.dark-theme .skill-list li.selected {
+    background-color: #82aaff;
+    color: #1e1e1e;
+    border-color: #82aaff;
+}
+
+body.dark-theme #skill-details {
+    background-color: #2a2a2a;
+    border-left-color: #82aaff;
+}
+
+body.dark-theme a {
+    color: #82aaff;
+}
+
+body.dark-theme footer {
+    border-top-color: #333;
+    color: #888;
+}
+
+body.dark-theme #theme-toggle-button {
+    background-color: #2a2a2a;
+    color: #e0e0e0;
+    border-color: #444;
+}
+
+body.dark-theme #theme-toggle-button:hover {
+    background-color: #333;
+    border-color: #555;
 }
